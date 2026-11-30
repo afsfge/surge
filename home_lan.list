@@ -1,0 +1,2 @@
+# 家庭局域网子网（不在家时走 Tailnet，在家自动直连）
+AND,((NOT,((SUBNET,ROUTER:192.168.3.1))),(IP-CIDR,192.168.3.0/24,no-resolve))
