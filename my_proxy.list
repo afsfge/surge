@@ -4,7 +4,7 @@ DOMAIN-SUFFIX,sony.com
 DOMAIN-SUFFIX,jetbrains.com
 DOMAIN,nssurge.com
 DOMAIN-SUFFIX,notion.so
-DOMAIN-SUFFIX,bitwarden.com 
+DOMAIN-SUFFIX,bitwarden.com
 DOMAIN-SUFFIX,flowercloud.net
 DOMAIN-SUFFIX,oplist.org
 DOMAIN-SUFFIX,v2ex.com
@@ -12,7 +12,6 @@ DOMAIN-SUFFIX,crvesoft.top
 DOMAIN-SUFFIX,dmit.io
 DOMAIN-SUFFIX,nodeseek.com
 DOMAIN-SUFFIX,coomer.st
-DOMAIN-SUFFIX,v2ex.com
 DOMAIN-SUFFIX,nodeimage.com
 DOMAIN-SUFFIX,cloudflare-gateway.com
 DOMAIN-SUFFIX,linux.do
