@@ -1,8 +1,27 @@
 #!name=Local Device Loopback
-#!desc=Reflect 10.7.0.1 back to this device for on-device developer tools.
-[General]
-ipv6-vif = disabled // Some tools only recognize utun interfaces without an IPv6 address.
-tun-included-routes = %INSERT% 10.7.0.1/32
+#!desc=基于本地双 WireGuard + peer-passthrough-ports 实现 iOS 10.7.0.1 回环（替代被移除的 IP Rewrite reflect），适用于 SideStore / StikDebug 等。需主配置 [Proxy] 声明 Loopback-Out / Loopback-In。
+#!system=ios
+#!arguments=psk:
+#!arguments-desc=填入 32 字节 Base64 WireGuard preshared-key（避免公开仓库密钥被同局域网设备复用）。
 
-[IP Rewrite]
-10.7.0.1 = reflect
+[General]
+tun-included-routes = %INSERT% 10.7.0.1/32, 10.7.0.2/32
+
+[WireGuard WG-Loopback-Out]
+private-key = mOtsk1Ai5/NM8/mpONQE317PW+pu4KhcRiJlWlhWuVk=
+self-ip = 10.7.0.2
+mtu = 1280
+peer = (public-key = dyQlzT6vqs6ofLeaxaoUJPEBCioZ7Gp1TooLyrIdL1M=, preshared-key = {{{psk}}}, allowed-ips = 10.7.0.1/32, endpoint = 127.0.0.1:51822)
+
+[WireGuard WG-Loopback-In]
+private-key = 0Lp2OWuHIAIh6roU05Co3FICvG+JRH7wKFlPngPIEHM=
+self-ip = 10.7.0.1
+listen-port = 51822
+allow-peer-access = true
+peer-passthrough-ports = 49152-65535
+mtu = 1280
+peer = (public-key = TUazsXINbBWYHuXslt+wTqkfBVKhMhxMcw3ErKia1nA=, preshared-key = {{{psk}}}, allowed-ips = 10.7.0.2/32)
+
+[Rule]
+SRC-IP,10.7.0.2/32,REJECT
+IP-CIDR,10.7.0.1/32,Loopback-Out,no-resolve
