@@ -1,8 +1,8 @@
 #!name=Local Device Loopback
 #!desc=基于本地双 WireGuard + peer-passthrough-ports 实现 iOS 10.7.0.1 回环（替代被移除的 IP Rewrite reflect），适用于 SideStore / StikDebug 等。需主配置 [Proxy] 声明 Loopback-Out / Loopback-In。
 #!system=ios
-#!arguments=psk
-#!arguments-desc=填入 32 字节 Base64 WireGuard preshared-key（避免公开仓库密钥被同局域网设备复用）。
+#!arguments=psk:0000000000000000000000000000000000000000000000000000000000000000
+#!arguments-desc=请务必将默认值替换为自定义的 32 字节 HEX（64位）或 Base64（44位）WireGuard preshared-key，避免公开仓库密钥被同局域网设备复用。
 
 [General]
 tun-included-routes = %INSERT% 10.7.0.1/32, 10.7.0.2/32
