@@ -1,2 +1,2 @@
-# 家庭局域网子网（不在家时走 Tailnet，在家自动直连）
-AND,((NOT,((SUBNET,ROUTER:192.168.3.1))),(IP-CIDR,192.168.3.0/24,no-resolve))
+# 家庭局域网子网（不在家时仅 TCP/HTTP/HTTPS 走 Tailnet，在家自动直连；排除 UDP 避免后台局域网探测经 Port Map 误绑 Home Tailnet）
+AND,((NOT,((SUBNET,ROUTER:192.168.3.1))),(IP-CIDR,192.168.3.0/24,no-resolve),(PROTOCOL,TCP))
